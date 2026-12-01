@@ -31,6 +31,9 @@ Tu primer pull request del curso es ponerla en verde.
 
 | Comando | Qué hace |
 |---|---|
-| `npm run verificar` | Tipos, análisis estático y pruebas. Es lo mismo que corre CI |
-| `npm test` | Solo pruebas |
+| `npm run verificar` | Tipos, análisis estático y pruebas (Modelo TypeScript) |
+| `npm test` | Solo pruebas de TypeScript |
 | `npm run lint` | Solo análisis estático |
+| `cd motor && mix test` | Pruebas del motor funcional en Elixir |
+| `cd reglas && swipl -g run_tests -t halt aceptacion.plt` | Pruebas de aceptación de las reglas en Prolog |
+| `sqlite3 cotizaciones.db < reglas/resumen.sql` | Consultas declarativas en SQL |
