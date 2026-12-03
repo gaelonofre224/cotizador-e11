@@ -1,17 +1,40 @@
 defmodule Cotizador.Contador do
-  @moduledoc "Contador de práctica con una actualización perdida."
   def nuevo do
-    tabla = :ets.new(__MODULE__, [:set, :public])
-    :ets.insert(tabla, {:total, 0})
-    tabla
+    spawn(fn -> loop(0) end)
   end
 
-  def total(tabla), do: :ets.lookup_element(tabla, :total, 2)
+  def total(contador) do
+    ref = make_ref()
+    send(contador, {:total, self(), ref})
 
-  def incrementar(tabla, despues_de_leer \\ fn -> :ok end) do
-    actual = total(tabla)
+    receive do
+      {^ref, actual} -> actual
+    after
+      1_000 -> raise "tiempo agotado al consultar total"
+    end
+  end
+
+  def incrementar(contador, despues_de_leer \\ fn -> :ok end) do
     despues_de_leer.()
-    :ets.insert(tabla, {:total, actual + 1})
-    :ok
+    ref = make_ref()
+    send(contador, {:incrementar, self(), ref})
+
+    receive do
+      {^ref, :ok} -> :ok
+    after
+      1_000 -> raise "tiempo agotado al incrementar"
+    end
+  end
+
+  defp loop(actual) do
+    receive do
+      {:total, origen, ref} ->
+        send(origen, {ref, actual})
+        loop(actual)
+
+      {:incrementar, origen, ref} ->
+        send(origen, {ref, :ok})
+        loop(actual + 1)
+    end
   end
 end
