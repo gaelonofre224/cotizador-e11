@@ -11,7 +11,8 @@ defmodule AceptacionTest do
       general: %{pct: 0, fija: 0},
       refrigerada: %{pct: 18, fija: 15000},
       peligrosa: %{pct: 20, fija: 50000},
-      sobredimensionada: %{pct: 40, fija: 120_000}
+      sobredimensionada: %{pct: 40, fija: 120_000},
+      perecedera: %{pct: 15, fija: 20000}
     },
     base_recargo: :flete,
     minimo: 280_000,

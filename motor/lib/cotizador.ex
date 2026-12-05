@@ -1,5 +1,5 @@
 defmodule Cotizador do
-  @tipos [:general, :refrigerada, :peligrosa, :sobredimensionada]
+  @tipos [:general, :refrigerada, :peligrosa, :sobredimensionada, :perecedera]
 
   def cotizar(embarque, reglas) do
     with :ok <- validar(embarque, reglas) do

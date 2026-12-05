@@ -5,7 +5,8 @@ export type Carga =
   | { tipo: 'general' }
   | { tipo: 'refrigerada' }
   | { tipo: 'peligrosa'; numeroUn: string }
-  | { tipo: 'sobredimensionada'; permiso: string };
+  | { tipo: 'sobredimensionada'; permiso: string }
+  | { tipo: 'perecedera' };
 
 type Datos = { id: string; pesoKg: number; distanciaKm: number; puente: Puente };
 export type Embarque = Datos & Carga;
@@ -52,6 +53,7 @@ const politicas: Record<Carga['tipo'], { aplicaPesoMaximo: boolean }> = {
   refrigerada: { aplicaPesoMaximo: true },
   peligrosa: { aplicaPesoMaximo: true },
   sobredimensionada: { aplicaPesoMaximo: false },
+  perecedera: { aplicaPesoMaximo: true },
 };
 
 // ───────── Validación ─────────
